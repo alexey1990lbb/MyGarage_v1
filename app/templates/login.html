@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<form method="post">
+    {{ form.hidden_tag() }}
+    <a href="{{ url_for('main.index') }}">Главная</a>
+    <a href="{{ url_for('main.register') }}">Регистрация</a>
+    <div>
+        <label>{{ form.username.label }}</label>
+        {{ form.username }}
+    </div>
+    <div>
+        <label>Пароль</label>
+        {{ form.password }}
+    </div>
+    <div>
+        {{ form.submit }}
+    </div>
+</form>
+{% endblock %}

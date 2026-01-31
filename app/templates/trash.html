@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<h2>Корзина ({{ cars|length }})</h2>
+
+{% if cars %}
+<table border="1">
+    <tr>
+        <th>Марка</th><th>Модель</th><th>Год</th><th>Топливо</th><th>Добавлено</th><th>Удалено</th>
+    </tr>
+    {% for car in cars %}
+    <tr>
+        <td>{{ car.brand }}</td>
+        <td>{{ car.model }}</td>
+        <td>{{ car.year }}</td>
+        <td>{{ car.fuel_type }}</td>
+        <td>{{ car.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ car.deleted_at.strftime('%d.%m.%Y %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Корзина пуста.</p>
+{% endif %}
+
+<p><a href="{{ url_for('main.dashboard') }}">← Назад в гараж</a></p>
+{% endblock %}

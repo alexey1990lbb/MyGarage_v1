@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<form method="post">
+    {{ form.hidden_tag() }}
+    <a href="{{ url_for('main.index') }}">Главная</a>
+    <a href="{{ url_for('main.login') }}">Вход</a>
+    <div>
+        <label>{{ form.username.label }}</label>
+        {{ form.username }}
+    </div>
+    <div>
+        <label>Пароль</label>
+        {{ form.password }}
+    </div>
+    <div>
+        <label>Подтверждение пароля</label>
+        {{ form.confirm_password }}
+    </div>
+    <div>
+        {{ form.submit }}
+    </div>
+    {% for field, errors in form.errors.items() %}
+        {% for error in errors %}
+    <div>
+        {{ error }}
+    </div>
+        {% endfor %}
+    {% endfor %}
+</form>
+{% endblock %}

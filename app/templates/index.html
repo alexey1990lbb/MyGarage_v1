@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Мой Гараж - Главная{% endblock %}
+
+{% block content %}
+<div class="hero-center">
+    {% if not current_user.is_authenticated %}
+    <div class="welcome-box">
+        <h1>Мой Гараж</h1>
+        <p>Для продолжения выберите одно из действий:</p>
+        <div class="actions">
+            <a href="{{ url_for('main.login') }}">Вход</a>
+            <a href="{{ url_for('main.register') }}">Регистрация</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="welcome-box">
+        <h1>👋 {{ current_user.username }}!</h1>
+        <p>Добро пожаловать обратно в свой гараж</p>
+        <div class="actions">
+            <a href="{{ url_for('main.dashboard') }}">В гараж</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мой Гараж{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.dashboard') }}">Гараж:({{ current_user.username }})</a>
+        <a href="{{ url_for('main.trash') }}">Корзина</a>
+        <a href="{{ url_for('main.logout') }}">Выйти</a>
+        {% endif %}
+</nav>
+    <main>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background: {{ 'success' if 'success' in message.lower() else 'danger' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
